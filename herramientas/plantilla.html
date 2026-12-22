@@ -258,6 +258,10 @@
   body.con-barra { padding-bottom: 110px; }
   .steps { list-style: none; margin: 18px 0; padding: 0; text-align: left; display: grid; gap: 10px; }
   .steps[hidden] { display: none; }
+  .steps li[hidden] { display: none; }
+  .steps li.paso-barra { flex-direction: column; align-items: stretch; gap: 10px; }
+  .steps svg.barra-safari { width: 100%; height: auto; max-height: 56px; }
+  dialog.sheet p.ayuda svg { width: 17px; height: 17px; vertical-align: -3px; color: var(--accent-deep); }
   dialog.sheet p.ayuda { margin: 0 0 12px; text-align: left; }
   dialog.sheet p.ayuda strong { font-weight: 500; color: var(--ink); }
   .steps li {
@@ -378,6 +382,11 @@
     function yaEsta() {
       texto.innerHTML = '<strong>Ya está instalada</strong>Ábrela desde su ícono en tu teléfono';
       boton.hidden = true;
+    }
+    if (iphone) {   // la barra de Safari cambia según la versión del iPhone
+      var version = parseInt((ua.match(/Version\/(\d+)/) || [])[1], 10) || 27;
+      var cual = version >= 27 ? '27' : version === 26 ? '26' : '18';
+      document.querySelectorAll('.paso-barra').forEach(function (li) { li.hidden = li.dataset.ios !== cual; });
     }
     function pasos() {
       document.getElementById(iphone ? 'pasos-iphone' : 'pasos-android').hidden = false;

@@ -99,6 +99,18 @@ def bloque_instalar(datos):
     mas = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>'
     listo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg>'
     compartir = ICONOS["compartir"]
+
+    def barra(dentro):  # dibujo de la barra de Safari con el botón a tocar rodeado
+        return ('<svg class="barra-safari" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="2" '
+                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + dentro + '</svg>')
+    flecha = '<circle cx="22" cy="24" r="15" opacity=".35"/><path d="M25 18l-6 6 6 6" opacity=".35"/>'
+    direccion = '<rect x="46" y="8" width="146" height="32" rx="16" opacity=".35"/><path d="M96 24h62" opacity=".35"/>'
+    barra_27 = barra(flecha + direccion + '<circle cx="66" cy="24" r="19" stroke-width="3"/><path d="M58 18h16M58 24h16M58 30h10"/>'
+                     '<rect x="209" y="15" width="14" height="14" rx="3" opacity=".35"/>')
+    barra_26 = barra(flecha + direccion + '<circle cx="216" cy="24" r="19" stroke-width="3"/>'
+                     '<path d="M208 24h.01M216 24h.01M224 24h.01" stroke-width="5"/>')
+    barra_18 = barra('<path d="M25 18l-6 6 6 6M66 18l6 6-6 6" opacity=".35"/><circle cx="120" cy="24" r="19" stroke-width="3"/>'
+                     '<path d="M120 28V14M115 18l5-5 5 5M114 21h-2v12h16V21h-2"/><path d="M166 17h14v14h-14zM210 17h14v14h-14z" opacity=".35"/>')
     return f"""
 <div class="install-bar" id="barra-instalar" hidden>
   <img src="icon-192.png" alt="">
@@ -110,14 +122,16 @@ def bloque_instalar(datos):
 <dialog class="sheet" id="hoja-instalar" aria-labelledby="hoja-instalar-titulo">
   <h2 id="hoja-instalar-titulo">Instalar la tarjeta</h2>
   <div id="pasos-iphone" hidden>
-    <p>Deja este cuadro abierto y busca los botones en la barra del iPhone, fuera de la tarjeta.</p>
+    <p>Deja este cuadro abierto. Los botones están en la barra del iPhone, fuera de la tarjeta.</p>
     <ol class="steps">
-      <li>{compartir}<span>Toca este dibujo, <strong>Compartir</strong>. Suele estar abajo. Si no lo ves, está dentro de los tres puntos <strong>•••</strong></span></li>
-      <li>{mas}<span>Baja por la lista y elige <strong>Agregar a inicio</strong> o <strong>Añadir a pantalla de inicio</strong></span></li>
-      <li>{listo}<span>Toca <strong>Agregar</strong> o <strong>Añadir</strong>, arriba a la derecha</span></li>
+      <li class="paso-barra" data-ios="27">{barra_27}<span>Toca las <strong>tres rayitas</strong>, junto a la dirección, y luego <strong>Compartir</strong></span></li>
+      <li class="paso-barra" data-ios="26" hidden>{barra_26}<span>Toca los <strong>tres puntos</strong>, junto a la dirección, y luego <strong>Compartir</strong></span></li>
+      <li class="paso-barra" data-ios="18" hidden>{barra_18}<span>Toca <strong>Compartir</strong>, en la barra de abajo</span></li>
+      <li>{mas}<span>Baja y elige <strong>Añadir a pantalla de inicio</strong> o <strong>Agregar a inicio</strong>. Si no está, toca antes <strong>Ver más</strong></span></li>
+      <li>{listo}<span>Toca <strong>Añadir</strong> o <strong>Agregar</strong></span></li>
     </ol>
-    <p class="ayuda"><strong>¿No ves ni el dibujo ni los tres puntos?</strong> Toca la dirección de la página para que salga la barra. Si abriste la tarjeta desde WhatsApp o Instagram, copia el enlace y pégalo en Safari.</p>
-    <button class="sheet-btn" type="button" id="instalar-copiar" data-url="{SITIO}/{datos['carpeta']}/">Copiar el enlace para Safari</button>
+    <p class="ayuda"><strong>¿Tu barra es distinta?</strong> Busca el dibujo {compartir} Compartir: puede estar a la vista, en las tres rayitas o en los tres puntos.</p>
+    <button class="sheet-btn" type="button" id="instalar-copiar" data-url="{SITIO}/{datos['carpeta']}/">¿No estás en Safari? Copia el enlace</button>
   </div>
   <ol class="steps" id="pasos-android" hidden>
     <li>{tres_v}<span>Toca el menú de <strong>tres puntos</strong> de Chrome</span></li>

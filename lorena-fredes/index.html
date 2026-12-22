@@ -258,6 +258,10 @@
   body.con-barra { padding-bottom: 110px; }
   .steps { list-style: none; margin: 18px 0; padding: 0; text-align: left; display: grid; gap: 10px; }
   .steps[hidden] { display: none; }
+  .steps li[hidden] { display: none; }
+  .steps li.paso-barra { flex-direction: column; align-items: stretch; gap: 10px; }
+  .steps svg.barra-safari { width: 100%; height: auto; max-height: 56px; }
+  dialog.sheet p.ayuda svg { width: 17px; height: 17px; vertical-align: -3px; color: var(--accent-deep); }
   dialog.sheet p.ayuda { margin: 0 0 12px; text-align: left; }
   dialog.sheet p.ayuda strong { font-weight: 500; color: var(--ink); }
   .steps li {
@@ -381,14 +385,16 @@
 <dialog class="sheet" id="hoja-instalar" aria-labelledby="hoja-instalar-titulo">
   <h2 id="hoja-instalar-titulo">Instalar la tarjeta</h2>
   <div id="pasos-iphone" hidden>
-    <p>Deja este cuadro abierto y busca los botones en la barra del iPhone, fuera de la tarjeta.</p>
+    <p>Deja este cuadro abierto. Los botones están en la barra del iPhone, fuera de la tarjeta.</p>
     <ol class="steps">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15V3.500M12 3.500 8 7.500M12 3.500l4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.500 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Toca este dibujo, <strong>Compartir</strong>. Suele estar abajo. Si no lo ves, está dentro de los tres puntos <strong>•••</strong></span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Baja por la lista y elige <strong>Agregar a inicio</strong> o <strong>Añadir a pantalla de inicio</strong></span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg><span>Toca <strong>Agregar</strong> o <strong>Añadir</strong>, arriba a la derecha</span></li>
+      <li class="paso-barra" data-ios="27"><svg class="barra-safari" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="24" r="15" opacity=".35"/><path d="M25 18l-6 6 6 6" opacity=".35"/><rect x="46" y="8" width="146" height="32" rx="16" opacity=".35"/><path d="M96 24h62" opacity=".35"/><circle cx="66" cy="24" r="19" stroke-width="3"/><path d="M58 18h16M58 24h16M58 30h10"/><rect x="209" y="15" width="14" height="14" rx="3" opacity=".35"/></svg><span>Toca las <strong>tres rayitas</strong>, junto a la dirección, y luego <strong>Compartir</strong></span></li>
+      <li class="paso-barra" data-ios="26" hidden><svg class="barra-safari" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="24" r="15" opacity=".35"/><path d="M25 18l-6 6 6 6" opacity=".35"/><rect x="46" y="8" width="146" height="32" rx="16" opacity=".35"/><path d="M96 24h62" opacity=".35"/><circle cx="216" cy="24" r="19" stroke-width="3"/><path d="M208 24h.01M216 24h.01M224 24h.01" stroke-width="5"/></svg><span>Toca los <strong>tres puntos</strong>, junto a la dirección, y luego <strong>Compartir</strong></span></li>
+      <li class="paso-barra" data-ios="18" hidden><svg class="barra-safari" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 18l-6 6 6 6M66 18l6 6-6 6" opacity=".35"/><circle cx="120" cy="24" r="19" stroke-width="3"/><path d="M120 28V14M115 18l5-5 5 5M114 21h-2v12h16V21h-2"/><path d="M166 17h14v14h-14zM210 17h14v14h-14z" opacity=".35"/></svg><span>Toca <strong>Compartir</strong>, en la barra de abajo</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Baja y elige <strong>Añadir a pantalla de inicio</strong> o <strong>Agregar a inicio</strong>. Si no está, toca antes <strong>Ver más</strong></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg><span>Toca <strong>Añadir</strong> o <strong>Agregar</strong></span></li>
     </ol>
-    <p class="ayuda"><strong>¿No ves ni el dibujo ni los tres puntos?</strong> Toca la dirección de la página para que salga la barra. Si abriste la tarjeta desde WhatsApp o Instagram, copia el enlace y pégalo en Safari.</p>
-    <button class="sheet-btn" type="button" id="instalar-copiar" data-url="https://obrerito.github.io/apps-hijos/lorena-fredes/">Copiar el enlace para Safari</button>
+    <p class="ayuda"><strong>¿Tu barra es distinta?</strong> Busca el dibujo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15V3.500M12 3.500 8 7.500M12 3.500l4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.500 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500" stroke-linecap="round" stroke-linejoin="round"/></svg> Compartir: puede estar a la vista, en las tres rayitas o en los tres puntos.</p>
+    <button class="sheet-btn" type="button" id="instalar-copiar" data-url="https://obrerito.github.io/apps-hijos/lorena-fredes/">¿No estás en Safari? Copia el enlace</button>
   </div>
   <ol class="steps" id="pasos-android" hidden>
     <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span>Toca el menú de <strong>tres puntos</strong> de Chrome</span></li>
@@ -474,6 +480,11 @@
     function yaEsta() {
       texto.innerHTML = '<strong>Ya está instalada</strong>Ábrela desde su ícono en tu teléfono';
       boton.hidden = true;
+    }
+    if (iphone) {   // la barra de Safari cambia según la versión del iPhone
+      var version = parseInt((ua.match(/Version\/(\d+)/) || [])[1], 10) || 27;
+      var cual = version >= 27 ? '27' : version === 26 ? '26' : '18';
+      document.querySelectorAll('.paso-barra').forEach(function (li) { li.hidden = li.dataset.ios !== cual; });
     }
     function pasos() {
       document.getElementById(iphone ? 'pasos-iphone' : 'pasos-android').hidden = false;
