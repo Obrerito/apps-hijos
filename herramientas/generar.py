@@ -109,19 +109,23 @@ def bloque_instalar(datos):
 
 <dialog class="sheet" id="hoja-instalar" aria-labelledby="hoja-instalar-titulo">
   <h2 id="hoja-instalar-titulo">Instalar la tarjeta</h2>
-  <ol class="steps" id="pasos-iphone" hidden>
-    <li>{compartir}<span>Toca <strong>Compartir</strong>. Si no lo ves, toca antes los tres puntos <strong>•••</strong></span></li>
-    <li>{mas}<span>Baja y elige <strong>Agregar a inicio</strong> (o «Añadir a pantalla de inicio»)</span></li>
-    <li>{listo}<span>Toca <strong>Agregar</strong> o <strong>Añadir</strong>, arriba a la derecha</span></li>
-    <li>{ICONOS['web']}<span>¿No aparece esa opción? Abre esta página en <strong>Safari</strong> y repite</span></li>
-  </ol>
+  <div id="pasos-iphone" hidden>
+    <p>Deja este cuadro abierto y busca los botones en la barra del iPhone, fuera de la tarjeta.</p>
+    <ol class="steps">
+      <li>{compartir}<span>Toca este dibujo, <strong>Compartir</strong>. Suele estar abajo. Si no lo ves, está dentro de los tres puntos <strong>•••</strong></span></li>
+      <li>{mas}<span>Baja por la lista y elige <strong>Agregar a inicio</strong> o <strong>Añadir a pantalla de inicio</strong></span></li>
+      <li>{listo}<span>Toca <strong>Agregar</strong> o <strong>Añadir</strong>, arriba a la derecha</span></li>
+    </ol>
+    <p class="ayuda"><strong>¿No ves ni el dibujo ni los tres puntos?</strong> Toca la dirección de la página para que salga la barra. Si abriste la tarjeta desde WhatsApp o Instagram, copia el enlace y pégalo en Safari.</p>
+    <button class="sheet-btn" type="button" id="instalar-copiar" data-url="{SITIO}/{datos['carpeta']}/">Copiar el enlace para Safari</button>
+  </div>
   <ol class="steps" id="pasos-android" hidden>
     <li>{tres_v}<span>Toca el menú de <strong>tres puntos</strong> de Chrome</span></li>
     <li>{mas}<span>Elige <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla de inicio</strong></span></li>
     <li>{listo}<span>Si te pregunta, elige <strong>Instalar</strong>, no «Crear acceso directo»</span></li>
     <li>{ICONOS['web']}<span>¿No aparece? Abre esta página en <strong>Chrome</strong> y repite</span></li>
   </ol>
-  <button class="sheet-btn main" type="button" id="hoja-instalar-cerrar">Entendido</button>
+  <button class="sheet-btn plain" type="button" id="hoja-instalar-cerrar">Cerrar</button>
 </dialog>
 """
 

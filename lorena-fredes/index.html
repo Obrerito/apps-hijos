@@ -258,6 +258,8 @@
   body.con-barra { padding-bottom: 110px; }
   .steps { list-style: none; margin: 18px 0; padding: 0; text-align: left; display: grid; gap: 10px; }
   .steps[hidden] { display: none; }
+  dialog.sheet p.ayuda { margin: 0 0 12px; text-align: left; }
+  dialog.sheet p.ayuda strong { font-weight: 500; color: var(--ink); }
   .steps li {
     display: flex; align-items: center; gap: 12px; padding: 12px;
     background: var(--surface); border: 1px solid var(--line); font-size: 15px; line-height: 1.4;
@@ -378,19 +380,23 @@
 
 <dialog class="sheet" id="hoja-instalar" aria-labelledby="hoja-instalar-titulo">
   <h2 id="hoja-instalar-titulo">Instalar la tarjeta</h2>
-  <ol class="steps" id="pasos-iphone" hidden>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15V3.500M12 3.500 8 7.500M12 3.500l4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.500 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Toca <strong>Compartir</strong>. Si no lo ves, toca antes los tres puntos <strong>•••</strong></span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Baja y elige <strong>Agregar a inicio</strong> (o «Añadir a pantalla de inicio»)</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg><span>Toca <strong>Agregar</strong> o <strong>Añadir</strong>, arriba a la derecha</span></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9Z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>¿No aparece esa opción? Abre esta página en <strong>Safari</strong> y repite</span></li>
-  </ol>
+  <div id="pasos-iphone" hidden>
+    <p>Deja este cuadro abierto y busca los botones en la barra del iPhone, fuera de la tarjeta.</p>
+    <ol class="steps">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15V3.500M12 3.500 8 7.500M12 3.500l4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.500 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Toca este dibujo, <strong>Compartir</strong>. Suele estar abajo. Si no lo ves, está dentro de los tres puntos <strong>•••</strong></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Baja por la lista y elige <strong>Agregar a inicio</strong> o <strong>Añadir a pantalla de inicio</strong></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg><span>Toca <strong>Agregar</strong> o <strong>Añadir</strong>, arriba a la derecha</span></li>
+    </ol>
+    <p class="ayuda"><strong>¿No ves ni el dibujo ni los tres puntos?</strong> Toca la dirección de la página para que salga la barra. Si abriste la tarjeta desde WhatsApp o Instagram, copia el enlace y pégalo en Safari.</p>
+    <button class="sheet-btn" type="button" id="instalar-copiar" data-url="https://obrerito.github.io/apps-hijos/lorena-fredes/">Copiar el enlace para Safari</button>
+  </div>
   <ol class="steps" id="pasos-android" hidden>
     <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span>Toca el menú de <strong>tres puntos</strong> de Chrome</span></li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Elige <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla de inicio</strong></span></li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg><span>Si te pregunta, elige <strong>Instalar</strong>, no «Crear acceso directo»</span></li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9Z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>¿No aparece? Abre esta página en <strong>Chrome</strong> y repite</span></li>
   </ol>
-  <button class="sheet-btn main" type="button" id="hoja-instalar-cerrar">Entendido</button>
+  <button class="sheet-btn plain" type="button" id="hoja-instalar-cerrar">Cerrar</button>
 </dialog>
 
 <script>
@@ -483,6 +489,14 @@
     if (navigator.getInstalledRelatedApps) {
       navigator.getInstalledRelatedApps().then(function (apps) { if (apps.length) yaEsta(); }).catch(function () {});
     }
+    var copiarEnlace = document.getElementById('instalar-copiar');
+    copiarEnlace.addEventListener('click', function () {
+      function decir(texto) { copiarEnlace.textContent = texto; }
+      if (!navigator.clipboard) { decir(copiarEnlace.dataset.url); return; }
+      navigator.clipboard.writeText(copiarEnlace.dataset.url).then(
+        function () { decir('Enlace copiado ✓ Pégalo en Safari'); },
+        function () { decir(copiarEnlace.dataset.url); });
+    });
     boton.addEventListener('click', function () {
       var aviso = window.avisoInstalar;
       if (!aviso) { pasos(); return; }
