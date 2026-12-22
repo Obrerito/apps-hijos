@@ -1,0 +1,72 @@
+{
+  "carpeta": "lorena-fredes",
+  "nombre": "Lorena Fredes",
+  "nombre_app": "Lorena Fredes",
+  "descripcion": "Tarjeta digital de Lorena Fredes, agente de seguros exclusivo Occident en Valencia",
+  "profesion": "",
+  "frase": "Agente de seguros exclusivo Occident en Valencia",
+  "pie": "Tarjeta de contacto digital",
+  "foto": "avatar.jpg",
+  "foto_alt": "Retrato de Lorena Fredes",
+  "foto_encuadre": "50% 50%",
+  "estilo": {
+    "encabezado": "retrato",
+    "nombre_en_mayusculas": true,
+    "fuente_titulo": "Libre Baskerville",
+    "fuente_titulo_pesos": "400;700",
+    "fuente_texto": "Montserrat",
+    "fuente_texto_pesos": "300;400;500",
+    "google_fonts": "family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@300;400;500",
+    "referencia_color": "Rojo #C8102E de seguroslorenafredes.es",
+    "colores": {
+      "fondo": "#FAF7F4",
+      "superficie": "#FFFFFF",
+      "tinta": "#1F1D1C",
+      "tinta_suave": "#5B5653",
+      "tinta_tenue": "#77706C",
+      "acento": "#C8102E",
+      "acento_oscuro": "#A00D25",
+      "acento_tinte": "#FBEEF0",
+      "linea": "#E7E1DC",
+      "texto_sobre_acento": "#FFFFFF"
+    },
+    "nombre_en_una_linea": true,
+    "nombre_tamano": "clamp(20px, 7.4vw, 32px)",
+    "nombre_espaciado": "0.06em"
+  },
+  "enlaces": [
+    {
+      "tipo": "whatsapp",
+      "principal": true,
+      "titulo": "Envíame un Whatsapp",
+      "detalle": "+34 629 824 011",
+      "url": "https://wa.me/34629824011"
+    },
+    {
+      "tipo": "telefono",
+      "titulo": "Llámame al móvil",
+      "detalle": "+34 629 824 011",
+      "url": "tel:+34629824011"
+    },
+    {
+      "tipo": "email",
+      "titulo": "E-mail",
+      "detalle": "lorena.fredes@occident.com",
+      "url": "mailto:lorena.fredes@occident.com"
+    },
+    {
+      "tipo": "web",
+      "titulo": "Ir a mi página web",
+      "detalle": "seguroslorenafredes.es",
+      "url": "https://seguroslorenafredes.es"
+    },
+    {
+      "tipo": "instagram",
+      "titulo": "Sígueme en Instagram",
+      "detalle": "@lorenafredessegurosvalencia",
+      "url": "https://www.instagram.com/lorenafredessegurosvalencia/"
+    }
+  ],
+  "instalar": true,
+  "registro": "N.º de agente (DGSFP): C046860338715D"
+}

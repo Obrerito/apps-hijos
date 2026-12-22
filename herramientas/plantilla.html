@@ -12,6 +12,14 @@
 <meta name="apple-mobile-web-app-title" content="{{nombre_app}}">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="{{fondo}}">
+<script>
+  // Android avisa muy pronto de que la tarjeta se puede instalar: se guarda
+  // ese aviso para usarlo cuando la persona toque «Instalar».
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault();
+    window.avisoInstalar = ev;
+  });
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{{google_fonts}}&display=swap" rel="stylesheet">
@@ -112,8 +120,8 @@
   /* El nombre entero en un solo renglón */
   h1.caps.one-line {
     white-space: nowrap;
-    font-size: clamp(22px, 7.6vw, 33px);
-    letter-spacing: 0.12em;
+    font-size: {{nombre_tamano}};
+    letter-spacing: {{nombre_espaciado}};
   }
 
   .specialty {
@@ -133,6 +141,8 @@
     color: var(--ink-soft);
     max-width: 34ch;
   }
+
+  .registro { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
 
   .links { display: flex; flex-direction: column; gap: 10px; }
 
@@ -223,6 +233,37 @@
   .sheet-btn:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
   .sheet-btn[hidden] { display: none; }
 
+  /* Barra "Instalar" (solo en teléfonos y solo si no está ya instalada) */
+  .install-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 24px rgba(30, 28, 24, 0.10);
+  }
+  .install-bar[hidden] { display: none; }
+  .install-bar img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+  .install-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+  .install-text strong { display: block; font-weight: 500; font-size: 15px; }
+  .install-btn {
+    flex: none; min-height: 44px; padding: 0 20px; font: inherit; font-size: 15px; font-weight: 500;
+    border: 0; border-radius: 22px; background: var(--accent); color: var(--on-accent); cursor: pointer;
+  }
+  .install-btn[hidden] { display: none; }
+  .install-close {
+    flex: none; width: 44px; height: 44px; margin: 0 -10px 0 -6px; border: 0; background: none;
+    font-size: 22px; line-height: 1; color: var(--ink-soft); cursor: pointer;
+  }
+  .install-btn:focus-visible, .install-close:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  body.con-barra { padding-bottom: 110px; }
+  .steps { list-style: none; margin: 18px 0; padding: 0; text-align: left; display: grid; gap: 10px; }
+  .steps[hidden] { display: none; }
+  .steps li {
+    display: flex; align-items: center; gap: 12px; padding: 12px;
+    background: var(--surface); border: 1px solid var(--line); font-size: 15px; line-height: 1.4;
+  }
+  .steps svg { flex: none; width: 28px; height: 28px; color: var(--accent-deep); }
+
   footer {
     display: flex;
     flex-direction: column;
@@ -259,7 +300,7 @@
     <p>{{pie}}</p>
   </footer>
 </div>
-
+{{bloque_instalar}}
 <script>
   // Se desregistra cualquier service worker viejo y se registra la versión
   // nueva, sin caché: esto es lo que hace que Android reconozca la página
@@ -314,6 +355,47 @@
         var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
         document.body.removeChild(campo); listo(ok);
       }
+    });
+  })();
+
+  // Instalar: en Android abre el aviso del propio teléfono; en iPhone (Apple
+  // no permite hacerlo desde una página) muestra los pasos con dibujos.
+  (function () {
+    var barra = document.getElementById('barra-instalar');
+    if (!barra) return;
+    var ua = navigator.userAgent;
+    var iphone = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    var instalada = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    if (instalada || !(iphone || android)) return;
+
+    var boton = document.getElementById('instalar');
+    var texto = document.getElementById('instalar-texto');
+    var hoja = document.getElementById('hoja-instalar');
+    function mostrar(si) { barra.hidden = !si; document.body.classList.toggle('con-barra', si); }
+    function yaEsta() {
+      texto.innerHTML = '<strong>Ya está instalada</strong>Ábrela desde su ícono en tu teléfono';
+      boton.hidden = true;
+    }
+    function pasos() {
+      document.getElementById(iphone ? 'pasos-iphone' : 'pasos-android').hidden = false;
+      hoja.showModal ? hoja.showModal() : hoja.setAttribute('open', '');
+    }
+    function cerrarHoja() { hoja.close ? hoja.close() : hoja.removeAttribute('open'); }
+
+    mostrar(true);
+    document.getElementById('instalar-cerrar').addEventListener('click', function () { mostrar(false); });
+    document.getElementById('hoja-instalar-cerrar').addEventListener('click', cerrarHoja);
+    hoja.addEventListener('click', function (ev) { if (ev.target === hoja) cerrarHoja(); });
+    window.addEventListener('appinstalled', yaEsta);
+    if (navigator.getInstalledRelatedApps) {
+      navigator.getInstalledRelatedApps().then(function (apps) { if (apps.length) yaEsta(); }).catch(function () {});
+    }
+    boton.addEventListener('click', function () {
+      var aviso = window.avisoInstalar;
+      if (!aviso) { pasos(); return; }
+      window.avisoInstalar = null;   // cada aviso sirve una sola vez
+      aviso.prompt();
     });
   })();
 </script>

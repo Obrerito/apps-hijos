@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Lorena Fredes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tarjeta digital de Lorena Fredes, agente de seguros exclusivo Occident en Valencia">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lorena Fredes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FAF7F4">
+<script>
+  // Android avisa muy pronto de que la tarjeta se puede instalar: se guarda
+  // ese aviso para usarlo cuando la persona toque «Instalar».
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault();
+    window.avisoInstalar = ev;
+  });
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* Generado por herramientas/generar.py a partir de datos.json.
+     Para cambiar algo, se edita datos.json y se vuelve a generar. */
+  :root {
+    --bg: #FAF7F4;
+    --surface: #FFFFFF;
+    --ink: #1F1D1C;
+    --ink-soft: #5B5653;
+    --ink-faint: #77706C;
+    --accent: #C8102E;
+    --accent-deep: #A00D25;
+    --accent-tint: #FBEEF0;
+    --line: #E7E1DC;
+    --on-accent: #FFFFFF;
+    --font-title: "Libre Baskerville", Georgia, "Times New Roman", serif;
+    --font-text: "Montserrat", -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-weight: 400;
+    display: flex;
+    justify-content: center;
+    padding: clamp(18px, 5vw, 48px) 18px 40px;
+    padding-top: max(clamp(18px, 5vw, 48px), env(safe-area-inset-top));
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: rise 0.5s ease-out forwards;
+  }
+
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation: none; opacity: 1; transform: none; }
+  }
+
+  .identity { display: flex; flex-direction: column; gap: 10px; }
+
+  /* Encabezado "avatar": foto circular pequeña (patrón Madeleine) */
+  .avatar {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    display: block;
+    margin-bottom: 4px;
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line);
+  }
+
+  /* Encabezado "retrato": el rostro ocupa el ancho de la tarjeta */
+  .portrait {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 50%;
+    display: block;
+    margin-bottom: 14px;
+    background: var(--accent-tint);
+  }
+
+  h1 {
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: clamp(28px, 7vw, 34px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  h1.caps {
+    font-weight: 300;
+    font-size: clamp(34px, 10.5vw, 46px);
+    line-height: 1.08;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* El nombre entero en un solo renglón */
+  h1.caps.one-line {
+    white-space: nowrap;
+    font-size: clamp(20px, 7.4vw, 32px);
+    letter-spacing: 0.06em;
+  }
+
+  .specialty {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+
+  .tagline {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 34ch;
+  }
+
+  .registro { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+
+  .links { display: flex; flex-direction: column; gap: 10px; }
+
+  .link-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  }
+
+  .link-row:hover { border-color: var(--accent-deep); background: var(--accent-tint); }
+  .link-row:active { transform: scale(0.99); }
+  .link-row:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+
+  .link-row.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .link-row.primary:hover { filter: brightness(0.96); background: var(--accent); }
+
+  .link-icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-deep);
+  }
+
+  .link-row.primary .link-icon { color: var(--on-accent); }
+  .link-icon svg { width: 100%; height: 100%; }
+
+  .link-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .link-label { font-size: 15px; font-weight: 500; letter-spacing: 0.01em; }
+
+  .link-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .link-row.primary .link-sub { color: var(--on-accent); opacity: 0.8; font-weight: 400; }
+
+  .link-arrow { margin-left: auto; flex: none; color: var(--ink-faint); }
+  .link-row.primary .link-arrow { color: var(--on-accent); opacity: 0.7; }
+
+  /* Botón "Compartir esta tarjeta" y su hoja (QR + enviar/copiar enlace) */
+  button.link-row { width: 100%; font: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .link-row.share { background: transparent; border-style: dashed; border-color: var(--accent-deep); }
+
+  dialog.sheet {
+    width: min(92vw, 380px);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 26px 22px 20px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--ink);
+    text-align: center;
+  }
+  dialog.sheet::backdrop { background: rgba(30, 28, 24, 0.55); }
+  dialog.sheet h2 { font-family: var(--font-title); font-weight: 400; font-size: 26px; letter-spacing: 0.02em; margin: 0 0 6px; }
+  dialog.sheet p { margin: 0; font-size: 13.5px; font-weight: 300; line-height: 1.5; color: var(--ink-soft); }
+  dialog.sheet .qr { width: 190px; height: 190px; display: block; margin: 18px auto 10px; background: #fff; border: 1px solid var(--line); image-rendering: pixelated; }
+  dialog.sheet .address { font-size: 12px; color: var(--ink-faint); overflow-wrap: anywhere; margin-bottom: 18px; }
+  .sheet-actions { display: flex; flex-direction: column; gap: 8px; }
+  .sheet-btn {
+    display: block; width: 100%; padding: 13px 14px; font: inherit; font-size: 15px; font-weight: 500;
+    text-align: center; text-decoration: none; cursor: pointer; border-radius: 2px;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+    -webkit-appearance: none; appearance: none;
+  }
+  .sheet-btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .sheet-btn.plain { background: transparent; border-color: transparent; color: var(--ink-soft); font-weight: 400; }
+  .sheet-btn:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  .sheet-btn[hidden] { display: none; }
+
+  /* Barra "Instalar" (solo en teléfonos y solo si no está ya instalada) */
+  .install-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 24px rgba(30, 28, 24, 0.10);
+  }
+  .install-bar[hidden] { display: none; }
+  .install-bar img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+  .install-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+  .install-text strong { display: block; font-weight: 500; font-size: 15px; }
+  .install-btn {
+    flex: none; min-height: 44px; padding: 0 20px; font: inherit; font-size: 15px; font-weight: 500;
+    border: 0; border-radius: 22px; background: var(--accent); color: var(--on-accent); cursor: pointer;
+  }
+  .install-btn[hidden] { display: none; }
+  .install-close {
+    flex: none; width: 44px; height: 44px; margin: 0 -10px 0 -6px; border: 0; background: none;
+    font-size: 22px; line-height: 1; color: var(--ink-soft); cursor: pointer;
+  }
+  .install-btn:focus-visible, .install-close:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  body.con-barra { padding-bottom: 110px; }
+  .steps { list-style: none; margin: 18px 0; padding: 0; text-align: left; display: grid; gap: 10px; }
+  .steps[hidden] { display: none; }
+  .steps li {
+    display: flex; align-items: center; gap: 12px; padding: 12px;
+    background: var(--surface); border: 1px solid var(--line); font-size: 15px; line-height: 1.4;
+  }
+  .steps svg { flex: none; width: 28px; height: 28px; color: var(--accent-deep); }
+
+  footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 6px;
+    text-align: center;
+  }
+
+  footer .rule { width: 32px; height: 1px; background: var(--line); margin-bottom: 6px; }
+
+  footer p {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 300;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="identity">
+    <img class="portrait" src="avatar.jpg" alt="Retrato de Lorena Fredes">
+    <h1 class="caps one-line">Lorena Fredes</h1>
+    <p class="tagline">Agente de seguros exclusivo Occident en Valencia</p>
+    <p class="registro">N.º de agente (DGSFP): C046860338715D</p>
+  </div>
+
+  <nav class="links" aria-label="Formas de contacto">
+    <a class="link-row primary" href="https://wa.me/34629824011" target="_blank" rel="noopener">
+      <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.77.46 3.45 1.28 4.94L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.51 2 12.04 2Zm5.8 14.02c-.24.68-1.4 1.33-1.93 1.4-.5.07-1.12.1-1.8-.11-.42-.13-.95-.3-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.42.74-2.11 1-2.4.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.8 2.01.87 2.16.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.63 2.04 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.21.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36Z"/></svg></span>
+      <span class="link-text">
+        <span class="link-label">Envíame un Whatsapp</span>
+        <span class="link-sub">+34 629 824 011</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+
+    <a class="link-row" href="tel:+34629824011">
+      <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h3.5l1.6 4.2-2.2 1.5a12 12 0 0 0 6.4 6.4l1.5-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4Z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="link-text">
+        <span class="link-label">Llámame al móvil</span>
+        <span class="link-sub">+34 629 824 011</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+
+    <a class="link-row" href="mailto:lorena.fredes@occident.com">
+      <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3.5 6.5 12 13l8.5-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="link-text">
+        <span class="link-label">E-mail</span>
+        <span class="link-sub">lorena.fredes@occident.com</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+
+    <a class="link-row" href="https://seguroslorenafredes.es" target="_blank" rel="noopener">
+      <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9Z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="link-text">
+        <span class="link-label">Ir a mi página web</span>
+        <span class="link-sub">seguroslorenafredes.es</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+
+    <a class="link-row" href="https://www.instagram.com/lorenafredessegurosvalencia/" target="_blank" rel="noopener">
+      <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+      <span class="link-text">
+        <span class="link-label">Sígueme en Instagram</span>
+        <span class="link-sub">@lorenafredessegurosvalencia</span>
+      </span>
+      <span class="link-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </nav>
+
+  <button class="link-row share" type="button" id="compartir"
+          data-url="https://obrerito.github.io/apps-hijos/lorena-fredes/" data-titulo="Lorena Fredes" data-texto="Tarjeta de contacto de Lorena Fredes">
+    <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15V3.500M12 3.500 8 7.500M12 3.500l4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.500 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="link-text">
+      <span class="link-label">Compartir esta tarjeta</span>
+      <span class="link-sub">Enviar el enlace o mostrar el código QR</span>
+    </span>
+  </button>
+
+  <dialog class="sheet" id="hoja-compartir" aria-labelledby="hoja-titulo">
+    <h2 id="hoja-titulo">Compartir la tarjeta</h2>
+    <p>Quien la reciba puede abrirla, instalarla en su teléfono y volver a compartirla.</p>
+    <img class="qr" src="qr.png" alt="Código QR de la tarjeta de Lorena Fredes" width="190" height="190" loading="lazy">
+    <p class="address">obrerito.github.io/apps-hijos/lorena-fredes/</p>
+    <div class="sheet-actions">
+      <button class="sheet-btn main" type="button" id="compartir-enviar" hidden>Enviar el enlace</button>
+      <button class="sheet-btn" type="button" id="compartir-copiar">Copiar el enlace</button>
+      <a class="sheet-btn" href="instructivo.pdf" target="_blank" rel="noopener">Cómo instalarla en el teléfono</a>
+      <button class="sheet-btn plain" type="button" id="compartir-cerrar">Cerrar</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="rule"></div>
+    <p>Tarjeta de contacto digital</p>
+  </footer>
+</div>
+
+<div class="install-bar" id="barra-instalar" hidden>
+  <img src="icon-192.png" alt="">
+  <div class="install-text" id="instalar-texto" role="status"><strong>Lorena Fredes</strong>Tenla en tu teléfono</div>
+  <button class="install-btn" type="button" id="instalar">Instalar</button>
+  <button class="install-close" type="button" id="instalar-cerrar" aria-label="Ahora no">×</button>
+</div>
+
+<dialog class="sheet" id="hoja-instalar" aria-labelledby="hoja-instalar-titulo">
+  <h2 id="hoja-instalar-titulo">Instalar la tarjeta</h2>
+  <ol class="steps" id="pasos-iphone" hidden>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15V3.500M12 3.500 8 7.500M12 3.500l4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.500 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Toca <strong>Compartir</strong>. Si no lo ves, toca antes los tres puntos <strong>•••</strong></span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Baja y elige <strong>Agregar a inicio</strong> (o «Añadir a pantalla de inicio»)</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg><span>Toca <strong>Agregar</strong> o <strong>Añadir</strong>, arriba a la derecha</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9Z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>¿No aparece esa opción? Abre esta página en <strong>Safari</strong> y repite</span></li>
+  </ol>
+  <ol class="steps" id="pasos-android" hidden>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span>Toca el menú de <strong>tres puntos</strong> de Chrome</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Elige <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla de inicio</strong></span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg><span>Si te pregunta, elige <strong>Instalar</strong>, no «Crear acceso directo»</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9Z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>¿No aparece? Abre esta página en <strong>Chrome</strong> y repite</span></li>
+  </ol>
+  <button class="sheet-btn main" type="button" id="hoja-instalar-cerrar">Entendido</button>
+</dialog>
+
+<script>
+  // Se desregistra cualquier service worker viejo y se registra la versión
+  // nueva, sin caché: esto es lo que hace que Android reconozca la página
+  // como instalable (ícono propio + pantalla completa) en vez de un simple
+  // acceso directo con el logo de Chrome.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(regs => {
+      regs.forEach(r => r.unregister());
+    }).then(() => {
+      if (window.caches) { caches.keys().then(keys => keys.forEach(k => caches.delete(k))); }
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  // Compartir la tarjeta: cualquiera que la tenga abierta (la titular o un
+  // cliente) puede mostrar el QR, enviar el enlace o copiarlo.
+  (function () {
+    var boton = document.getElementById('compartir');
+    var hoja = document.getElementById('hoja-compartir');
+    if (!boton || !hoja) return;
+    var datos = { title: boton.dataset.titulo, text: boton.dataset.texto, url: boton.dataset.url };
+    var enviar = document.getElementById('compartir-enviar');
+    var copiar = document.getElementById('compartir-copiar');
+
+    function abrir() { hoja.showModal ? hoja.showModal() : hoja.setAttribute('open', ''); }
+    function cerrar() { hoja.close ? hoja.close() : hoja.removeAttribute('open'); }
+
+    boton.addEventListener('click', abrir);
+    document.getElementById('compartir-cerrar').addEventListener('click', cerrar);
+    hoja.addEventListener('click', function (ev) { if (ev.target === hoja) cerrar(); });
+
+    if (navigator.share) {
+      enviar.hidden = false;
+      enviar.addEventListener('click', function () { navigator.share(datos).catch(function () {}); });
+    } else {
+      copiar.classList.add('main');
+    }
+
+    copiar.addEventListener('click', function () {
+      var original = copiar.textContent;
+      function listo(ok) {
+        copiar.textContent = ok ? 'Enlace copiado ✓' : 'No se pudo copiar';
+        setTimeout(function () { copiar.textContent = original; }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(datos.url).then(function () { listo(true); }, function () { listo(false); });
+      } else {
+        var campo = document.createElement('textarea');
+        campo.value = datos.url; campo.setAttribute('readonly', '');
+        campo.style.position = 'fixed'; campo.style.opacity = '0';
+        document.body.appendChild(campo); campo.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(campo); listo(ok);
+      }
+    });
+  })();
+
+  // Instalar: en Android abre el aviso del propio teléfono; en iPhone (Apple
+  // no permite hacerlo desde una página) muestra los pasos con dibujos.
+  (function () {
+    var barra = document.getElementById('barra-instalar');
+    if (!barra) return;
+    var ua = navigator.userAgent;
+    var iphone = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    var instalada = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    if (instalada || !(iphone || android)) return;
+
+    var boton = document.getElementById('instalar');
+    var texto = document.getElementById('instalar-texto');
+    var hoja = document.getElementById('hoja-instalar');
+    function mostrar(si) { barra.hidden = !si; document.body.classList.toggle('con-barra', si); }
+    function yaEsta() {
+      texto.innerHTML = '<strong>Ya está instalada</strong>Ábrela desde su ícono en tu teléfono';
+      boton.hidden = true;
+    }
+    function pasos() {
+      document.getElementById(iphone ? 'pasos-iphone' : 'pasos-android').hidden = false;
+      hoja.showModal ? hoja.showModal() : hoja.setAttribute('open', '');
+    }
+    function cerrarHoja() { hoja.close ? hoja.close() : hoja.removeAttribute('open'); }
+
+    mostrar(true);
+    document.getElementById('instalar-cerrar').addEventListener('click', function () { mostrar(false); });
+    document.getElementById('hoja-instalar-cerrar').addEventListener('click', cerrarHoja);
+    hoja.addEventListener('click', function (ev) { if (ev.target === hoja) cerrarHoja(); });
+    window.addEventListener('appinstalled', yaEsta);
+    if (navigator.getInstalledRelatedApps) {
+      navigator.getInstalledRelatedApps().then(function (apps) { if (apps.length) yaEsta(); }).catch(function () {});
+    }
+    boton.addEventListener('click', function () {
+      var aviso = window.avisoInstalar;
+      if (!aviso) { pasos(); return; }
+      window.avisoInstalar = null;   // cada aviso sirve una sola vez
+      aviso.prompt();
+    });
+  })();
+</script>
+</body>
+</html>

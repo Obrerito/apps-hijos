@@ -90,6 +90,42 @@ def bloque_compartir(carpeta, datos):
 """
 
 
+def bloque_instalar(datos):
+    """Barra «Instalar» al pie. Sale solo con "instalar": true en datos.json."""
+    if not datos.get("instalar"):
+        return ""
+    puntos = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="{}" cy="{}" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="{}" cy="{}" r="2"/></svg>'
+    tres_v = puntos.format(12, 5, 12, 19)
+    mas = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>'
+    listo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg>'
+    compartir = ICONOS["compartir"]
+    return f"""
+<div class="install-bar" id="barra-instalar" hidden>
+  <img src="icon-192.png" alt="">
+  <div class="install-text" id="instalar-texto" role="status"><strong>{e(datos['nombre_app'])}</strong>Tenla en tu teléfono</div>
+  <button class="install-btn" type="button" id="instalar">Instalar</button>
+  <button class="install-close" type="button" id="instalar-cerrar" aria-label="Ahora no">×</button>
+</div>
+
+<dialog class="sheet" id="hoja-instalar" aria-labelledby="hoja-instalar-titulo">
+  <h2 id="hoja-instalar-titulo">Instalar la tarjeta</h2>
+  <ol class="steps" id="pasos-iphone" hidden>
+    <li>{compartir}<span>Toca <strong>Compartir</strong>. Si no lo ves, toca antes los tres puntos <strong>•••</strong></span></li>
+    <li>{mas}<span>Baja y elige <strong>Agregar a inicio</strong> (o «Añadir a pantalla de inicio»)</span></li>
+    <li>{listo}<span>Toca <strong>Agregar</strong> o <strong>Añadir</strong>, arriba a la derecha</span></li>
+    <li>{ICONOS['web']}<span>¿No aparece esa opción? Abre esta página en <strong>Safari</strong> y repite</span></li>
+  </ol>
+  <ol class="steps" id="pasos-android" hidden>
+    <li>{tres_v}<span>Toca el menú de <strong>tres puntos</strong> de Chrome</span></li>
+    <li>{mas}<span>Elige <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla de inicio</strong></span></li>
+    <li>{listo}<span>Si te pregunta, elige <strong>Instalar</strong>, no «Crear acceso directo»</span></li>
+    <li>{ICONOS['web']}<span>¿No aparece? Abre esta página en <strong>Chrome</strong> y repite</span></li>
+  </ol>
+  <button class="sheet-btn main" type="button" id="hoja-instalar-cerrar">Entendido</button>
+</dialog>
+"""
+
+
 def generar_tarjeta(carpeta):
     datos = json.loads((carpeta / "datos.json").read_text(encoding="utf-8"))
     estilo = datos["estilo"]
@@ -107,6 +143,9 @@ def generar_tarjeta(carpeta):
         identidad.append(f'    <p class="specialty">{e(datos["profesion"])}</p>')
     if datos.get("frase"):
         identidad.append(f'    <p class="tagline">{e(datos["frase"])}</p>')
+
+    if datos.get("registro"):  # número de agente, colegiado, etc.
+        identidad.append(f'    <p class="registro">{e(datos["registro"])}</p>')
 
     filas = []
     for enlace in datos["enlaces"]:
@@ -126,6 +165,7 @@ def generar_tarjeta(carpeta):
 
     valores = {
         "bloque_compartir": bloque_compartir(carpeta, datos),
+        "bloque_instalar": bloque_instalar(datos),
         "nombre": e(datos["nombre"]),
         "nombre_app": e(datos["nombre_app"]),
         "descripcion": e(datos["descripcion"]),
@@ -133,6 +173,8 @@ def generar_tarjeta(carpeta):
         "foto_encuadre": datos.get("foto_encuadre", "50% 30%"),
         "google_fonts": estilo["google_fonts"].replace("&", "&amp;"),
         "fuente_titulo": estilo["fuente_titulo"],
+        "nombre_tamano": estilo.get("nombre_tamano", "clamp(22px, 7.6vw, 33px)"),
+        "nombre_espaciado": estilo.get("nombre_espaciado", "0.12em"),
         "fuente_texto": estilo["fuente_texto"],
         "bloque_identidad": "\n".join(identidad),
         "bloque_enlaces": "\n\n".join(filas),
@@ -157,6 +199,9 @@ def generar_tarjeta(carpeta):
             {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
         ],
     }
+    if datos.get("instalar"):  # permite a Android saber si ya está instalada
+        manifest["related_applications"] = [
+            {"platform": "webapp", "url": f"{SITIO}/{carpeta.name}/manifest.json"}]
     (carpeta / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (carpeta / "sw.js").write_text(SW, encoding="utf-8")
