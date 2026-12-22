@@ -113,7 +113,7 @@ def bloque_instalar(datos):
                      '<path d="M120 28V14M115 18l5-5 5 5M114 21h-2v12h16V21h-2"/><path d="M166 17h14v14h-14zM210 17h14v14h-14z" opacity=".35"/>')
     return f"""
 <div class="install-bar" id="barra-instalar" hidden>
-  <img src="icon-192.png" alt="">
+  <img src="icon-192.png{'?v=' + str(datos['icono_version']) if datos.get('icono_version') else ''}" alt="">
   <div class="install-text" id="instalar-texto" role="status"><strong>{e(datos['nombre_app'])}</strong>Tenla en tu teléfono</div>
   <button class="install-btn" type="button" id="instalar">Instalar</button>
   <button class="install-close" type="button" id="instalar-cerrar" aria-label="Ahora no">×</button>
@@ -181,9 +181,12 @@ def generar_tarjeta(carpeta):
             f'      <span class="link-arrow" aria-hidden="true">{FLECHA}</span>\n'
             f'    </a>')
 
+    icono_v = f'?v={datos["icono_version"]}' if datos.get("icono_version") else ""
     valores = {
         "bloque_compartir": bloque_compartir(carpeta, datos),
         "bloque_instalar": bloque_instalar(datos),
+        # al cambiar el ícono, subir "icono_version" para que el teléfono no use el viejo
+        "icono_v": icono_v,
         "nombre": e(datos["nombre"]),
         "nombre_app": e(datos["nombre_app"]),
         "descripcion": e(datos["descripcion"]),
@@ -213,8 +216,8 @@ def generar_tarjeta(carpeta):
         "short_name": datos["nombre_app"],
         "description": datos["descripcion"],
         "icons": [
-            {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-            {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+            {"src": "icon-192.png" + icono_v, "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+            {"src": "icon-512.png" + icono_v, "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
         ],
     }
     if datos.get("instalar"):  # permite a Android saber si ya está instalada
