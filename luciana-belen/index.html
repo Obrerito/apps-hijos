@@ -12,6 +12,14 @@
 <meta name="apple-mobile-web-app-title" content="Luciana Belén">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FEFEF2">
+<script>
+  // Android avisa muy pronto de que la tarjeta se puede instalar: se guarda
+  // ese aviso para usarlo cuando la persona toque «Instalar».
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault();
+    window.avisoInstalar = ev;
+  });
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
@@ -134,6 +142,8 @@
     max-width: 34ch;
   }
 
+  .registro { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+
   .links { display: flex; flex-direction: column; gap: 10px; }
 
   .link-row {
@@ -222,6 +232,43 @@
   .sheet-btn.plain { background: transparent; border-color: transparent; color: var(--ink-soft); font-weight: 400; }
   .sheet-btn:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
   .sheet-btn[hidden] { display: none; }
+
+  /* Barra "Instalar" (solo en teléfonos y solo si no está ya instalada) */
+  .install-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 24px rgba(30, 28, 24, 0.10);
+  }
+  .install-bar[hidden] { display: none; }
+  .install-bar img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+  .install-text { flex: 1; min-width: 0; font-size: 14px; line-height: 1.35; }
+  .install-text strong { display: block; font-weight: 500; font-size: 15px; }
+  .install-btn {
+    flex: none; min-height: 44px; padding: 0 20px; font: inherit; font-size: 15px; font-weight: 500;
+    border: 0; border-radius: 22px; background: var(--accent); color: var(--on-accent); cursor: pointer;
+  }
+  .install-btn[hidden] { display: none; }
+  .install-close {
+    flex: none; width: 44px; height: 44px; margin: 0 -10px 0 -6px; border: 0; background: none;
+    font-size: 22px; line-height: 1; color: var(--ink-soft); cursor: pointer;
+  }
+  .install-btn:focus-visible, .install-close:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+  body.con-barra { padding-bottom: 110px; }
+  .steps { list-style: none; margin: 18px 0; padding: 0; text-align: left; display: grid; gap: 10px; }
+  .steps[hidden] { display: none; }
+  .steps li[hidden] { display: none; }
+  .steps li.paso-barra { flex-direction: column; align-items: stretch; gap: 10px; }
+  .steps svg.barra-safari { width: 100%; height: auto; max-height: 56px; }
+  dialog.sheet p.ayuda svg { width: 17px; height: 17px; vertical-align: -3px; color: var(--accent-deep); }
+  dialog.sheet p.ayuda { margin: 0 0 12px; text-align: left; }
+  dialog.sheet p.ayuda strong { font-weight: 500; color: var(--ink); }
+  .steps li {
+    display: flex; align-items: center; gap: 12px; padding: 12px;
+    background: var(--surface); border: 1px solid var(--line); font-size: 15px; line-height: 1.4;
+  }
+  .steps svg { flex: none; width: 28px; height: 28px; color: var(--accent-deep); }
 
   footer {
     display: flex;
@@ -318,6 +365,36 @@
   </footer>
 </div>
 
+<div class="install-bar" id="barra-instalar" hidden>
+  <img src="icon-192.png" alt="">
+  <div class="install-text" id="instalar-texto" role="status"><strong>Luciana Belén</strong>Tenla en tu teléfono</div>
+  <button class="install-btn" type="button" id="instalar">Instalar</button>
+  <button class="install-close" type="button" id="instalar-cerrar" aria-label="Ahora no">×</button>
+</div>
+
+<dialog class="sheet" id="hoja-instalar" aria-labelledby="hoja-instalar-titulo">
+  <h2 id="hoja-instalar-titulo">Instalar la tarjeta</h2>
+  <div id="pasos-iphone" hidden>
+    <p>Deja este cuadro abierto. Los botones están en la barra del iPhone, fuera de la tarjeta.</p>
+    <ol class="steps">
+      <li class="paso-barra" data-ios="27"><svg class="barra-safari" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="24" r="15" opacity=".35"/><path d="M25 18l-6 6 6 6" opacity=".35"/><rect x="46" y="8" width="146" height="32" rx="16" opacity=".35"/><path d="M96 24h62" opacity=".35"/><circle cx="66" cy="24" r="19" stroke-width="3"/><path d="M58 18h16M58 24h16M58 30h10"/><rect x="209" y="15" width="14" height="14" rx="3" opacity=".35"/></svg><span>Toca las <strong>tres rayitas</strong>, junto a la dirección, y luego <strong>Compartir</strong></span></li>
+      <li class="paso-barra" data-ios="26" hidden><svg class="barra-safari" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="24" r="15" opacity=".35"/><path d="M25 18l-6 6 6 6" opacity=".35"/><rect x="46" y="8" width="146" height="32" rx="16" opacity=".35"/><path d="M96 24h62" opacity=".35"/><circle cx="216" cy="24" r="19" stroke-width="3"/><path d="M208 24h.01M216 24h.01M224 24h.01" stroke-width="5"/></svg><span>Toca los <strong>tres puntos</strong>, junto a la dirección, y luego <strong>Compartir</strong></span></li>
+      <li class="paso-barra" data-ios="18" hidden><svg class="barra-safari" viewBox="0 0 240 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 18l-6 6 6 6M66 18l6 6-6 6" opacity=".35"/><circle cx="120" cy="24" r="19" stroke-width="3"/><path d="M120 28V14M115 18l5-5 5 5M114 21h-2v12h16V21h-2"/><path d="M166 17h14v14h-14zM210 17h14v14h-14z" opacity=".35"/></svg><span>Toca <strong>Compartir</strong>, en la barra de abajo</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Baja y elige <strong>Añadir a pantalla de inicio</strong> o <strong>Agregar a inicio</strong>. Si no está, toca antes <strong>Ver más</strong></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg><span>Toca <strong>Añadir</strong> o <strong>Agregar</strong></span></li>
+    </ol>
+    <p class="ayuda"><strong>¿Tu barra es distinta?</strong> Busca el dibujo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15V3.500M12 3.500 8 7.500M12 3.500l4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.500 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500" stroke-linecap="round" stroke-linejoin="round"/></svg> Compartir: puede estar a la vista, en las tres rayitas o en los tres puntos.</p>
+    <button class="sheet-btn" type="button" id="instalar-copiar" data-url="https://obrerito.github.io/apps-hijos/luciana-belen/">¿No estás en Safari? Copia el enlace</button>
+  </div>
+  <ol class="steps" id="pasos-android" hidden>
+    <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg><span>Toca el menú de <strong>tres puntos</strong> de Chrome</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>Elige <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla de inicio</strong></span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.500 19 7"/></svg><span>Si te pregunta, elige <strong>Instalar</strong>, no «Crear acceso directo»</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9Z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>¿No aparece? Abre esta página en <strong>Chrome</strong> y repite</span></li>
+  </ol>
+  <button class="sheet-btn plain" type="button" id="hoja-instalar-cerrar">Cerrar</button>
+</dialog>
+
 <script>
   // Se desregistra cualquier service worker viejo y se registra la versión
   // nueva, sin caché: esto es lo que hace que Android reconozca la página
@@ -372,6 +449,60 @@
         var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
         document.body.removeChild(campo); listo(ok);
       }
+    });
+  })();
+
+  // Instalar: en Android abre el aviso del propio teléfono; en iPhone (Apple
+  // no permite hacerlo desde una página) muestra los pasos con dibujos.
+  (function () {
+    var barra = document.getElementById('barra-instalar');
+    if (!barra) return;
+    var ua = navigator.userAgent;
+    var iphone = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    var instalada = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    if (instalada || !(iphone || android)) return;
+
+    var boton = document.getElementById('instalar');
+    var texto = document.getElementById('instalar-texto');
+    var hoja = document.getElementById('hoja-instalar');
+    function mostrar(si) { barra.hidden = !si; document.body.classList.toggle('con-barra', si); }
+    function yaEsta() {
+      texto.innerHTML = '<strong>Ya está instalada</strong>Ábrela desde su ícono en tu teléfono';
+      boton.hidden = true;
+    }
+    if (iphone) {   // la barra de Safari cambia según la versión del iPhone
+      var version = parseInt((ua.match(/Version\/(\d+)/) || [])[1], 10) || 27;
+      var cual = version >= 27 ? '27' : version === 26 ? '26' : '18';
+      document.querySelectorAll('.paso-barra').forEach(function (li) { li.hidden = li.dataset.ios !== cual; });
+    }
+    function pasos() {
+      document.getElementById(iphone ? 'pasos-iphone' : 'pasos-android').hidden = false;
+      hoja.showModal ? hoja.showModal() : hoja.setAttribute('open', '');
+    }
+    function cerrarHoja() { hoja.close ? hoja.close() : hoja.removeAttribute('open'); }
+
+    mostrar(true);
+    document.getElementById('instalar-cerrar').addEventListener('click', function () { mostrar(false); });
+    document.getElementById('hoja-instalar-cerrar').addEventListener('click', cerrarHoja);
+    hoja.addEventListener('click', function (ev) { if (ev.target === hoja) cerrarHoja(); });
+    window.addEventListener('appinstalled', yaEsta);
+    if (navigator.getInstalledRelatedApps) {
+      navigator.getInstalledRelatedApps().then(function (apps) { if (apps.length) yaEsta(); }).catch(function () {});
+    }
+    var copiarEnlace = document.getElementById('instalar-copiar');
+    copiarEnlace.addEventListener('click', function () {
+      function decir(texto) { copiarEnlace.textContent = texto; }
+      if (!navigator.clipboard) { decir(copiarEnlace.dataset.url); return; }
+      navigator.clipboard.writeText(copiarEnlace.dataset.url).then(
+        function () { decir('Enlace copiado ✓ Pégalo en Safari'); },
+        function () { decir(copiarEnlace.dataset.url); });
+    });
+    boton.addEventListener('click', function () {
+      var aviso = window.avisoInstalar;
+      if (!aviso) { pasos(); return; }
+      window.avisoInstalar = null;   // cada aviso sirve una sola vez
+      aviso.prompt();
     });
   })();
 </script>
